@@ -150,6 +150,51 @@ section.block{padding:96px 0}
 .card .icn svg{width:22px;height:22px;stroke:var(--core);fill:none;stroke-width:1.6}
 .tag-saas{position:absolute;top:22px;right:22px;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--aqua);border:1px solid rgba(70,214,195,.35);border-radius:20px;padding:4px 10px}
 
+/* ---------- SHOWCASE ---------- */
+.showcase-card{
+  display:grid;grid-template-columns:1fr 1.05fr;gap:0;
+  background:var(--ink-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.showcase-card:hover{border-color:var(--line-2);transform:translateY(-4px)}
+.showcase-body{padding:38px 36px;display:flex;flex-direction:column;justify-content:center}
+.showcase-body h3{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,2.8vw,2rem);letter-spacing:-.02em;margin:14px 0 8px}
+.showcase-type{font-family:var(--mono);font-size:.78rem;color:var(--aqua);letter-spacing:.06em;margin-bottom:16px}
+.showcase-desc{color:var(--muted);font-size:.98rem;margin-bottom:22px;max-width:44ch}
+.showcase-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;list-style:none}
+.showcase-tags li{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--muted);
+  border:1px solid var(--line-2);border-radius:20px;padding:5px 12px;
+}
+.tag-beta{
+  align-self:flex-start;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;
+  color:var(--core);border:1px solid rgba(242,169,60,.35);border-radius:20px;padding:4px 10px;
+}
+.showcase-link{
+  display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:var(--core);
+  transition:gap .2s;
+}
+.showcase-link:hover{gap:12px}
+.showcase-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.showcase-preview{
+  background:var(--ink-3);border-left:1px solid var(--line);
+  padding:28px;display:flex;align-items:center;justify-content:center;min-height:320px;
+}
+.browser-frame{width:100%;max-width:420px;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:var(--ink);box-shadow:0 24px 48px -20px rgba(0,0,0,.55)}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--ink-2);border-bottom:1px solid var(--line)}
+.browser-dot{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
+.browser-dot:nth-child(1){background:rgba(242,169,60,.45)}
+.browser-dot:nth-child(2){background:rgba(140,160,162,.35)}
+.browser-dot:nth-child(3){background:rgba(70,214,195,.35)}
+.browser-url{flex:1;margin-left:8px;font-family:var(--mono);font-size:.62rem;color:var(--muted);background:var(--ink);border-radius:6px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser-screen{padding:28px 24px 32px;text-align:center}
+.browser-screen .bh-logo{width:52px;height:52px;margin:0 auto 16px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#059669}
+.browser-screen .bh-logo svg{width:32px;height:32px}
+.browser-screen h4{font-family:var(--display);font-weight:600;font-size:1.15rem;margin-bottom:6px}
+.browser-screen p{font-size:.82rem;color:var(--muted);margin-bottom:18px}
+.browser-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.browser-pills span{font-family:var(--mono);font-size:.58rem;color:var(--aqua);border:1px solid rgba(70,214,195,.25);border-radius:14px;padding:3px 9px}
+
 /* ---------- PROCESS ---------- */
 .process{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
@@ -194,6 +239,8 @@ footer{border-top:1px solid var(--line);padding:44px 0}
   .core-stage{order:-1;max-width:360px;margin:0 auto}
   .hero p.lead{max-width:none}
   .svc-grid{grid-template-columns:1fr}
+  .showcase-card{grid-template-columns:1fr}
+  .showcase-preview{border-left:none;border-top:1px solid var(--line);min-height:280px}
   .steps{grid-template-columns:1fr 1fr}
   .step{border-left:none;padding-left:0;border-top:1px solid var(--line-2);padding-top:26px}
   .step:first-child,.step:nth-child(2){border-top:none}
@@ -231,6 +278,7 @@ footer{border-top:1px solid var(--line);padding:44px 0}
     </a>
     <div class="nav-links" id="navLinks">
       <a href="#servis" data-i18n="nav.services">Servis</a>
+      <a href="#projek" data-i18n="nav.work">Projek</a>
       <a href="#cara" data-i18n="nav.process">Cara Kerja</a>
       <a href="#kenapa" data-i18n="nav.why">Kenapa Qore</a>
       <a href="#hubungi" class="btn btn-core nav-cta" data-i18n="nav.cta">Jom bincang</a>
@@ -384,6 +432,52 @@ footer{border-top:1px solid var(--line);padding:44px 0}
   </div>
 </section>
 
+<!-- SHOWCASE -->
+<section class="block" id="projek">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow" data-i18n="work.eyebrow">Projek</span>
+      <h2 data-i18n="work.title">Projek yang kami bina</h2>
+      <p data-i18n="work.desc">Sistem sebenar untuk masalah sebenar — dari idea sampai production.</p>
+    </div>
+    <article class="showcase-card rv">
+      <div class="showcase-body">
+        <span class="tag-beta" data-i18n="work.belia.badge">Dalam ujian</span>
+        <h3>Belia Hub</h3>
+        <p class="showcase-type" data-i18n="work.belia.type">Platform keahlian &amp; marketplace servis</p>
+        <p class="showcase-desc" data-i18n="work.belia.desc">Platform web untuk organisasi belia — keahlian dengan kad digital, marketplace servis dalaman, pengurusan pesanan &amp; bayaran, serta kehadiran acara berasaskan QR.</p>
+        <ul class="showcase-tags">
+          <li data-i18n="work.belia.f1">Keahlian digital</li>
+          <li data-i18n="work.belia.f2">Marketplace servis</li>
+          <li data-i18n="work.belia.f3">Kehadiran QR</li>
+          <li data-i18n="work.belia.f4">Panel admin</li>
+        </ul>
+        <a href="https://www.beliahub.my/" class="showcase-link" target="_blank" rel="noopener noreferrer"><span data-i18n="work.belia.link">Lawati beliahub.my</span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></a>
+      </div>
+      <div class="showcase-preview" aria-hidden="true">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+            <span class="browser-url">beliahub.my</span>
+          </div>
+          <div class="browser-screen">
+            <div class="bh-logo">
+              <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M8.25 9.25H25.6v8.9h2.55V9.25h3.6v21.5h-3.6v-8.9H25.6v8.9H8.25V9.25zm3.8 3.6h9.8v5.3h-9.8v-5.3zm0 9h10.3v5.3H12.05v-5.3z"/></svg>
+            </div>
+            <h4>Belia Hub</h4>
+            <p data-i18n="work.belia.preview">Organisasi belia · Keahlian · Servis · Acara</p>
+            <div class="browser-pills">
+              <span data-i18n="work.belia.f1">Keahlian digital</span>
+              <span data-i18n="work.belia.f2">Marketplace servis</span>
+              <span data-i18n="work.belia.f3">Kehadiran QR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <section class="block process" id="cara">
   <div class="wrap">
@@ -470,7 +564,7 @@ const T={
   ms:{
     'meta.title':'Qore Solutions — Teras digital perniagaan anda',
     'meta.description':'Qore Solutions bina laman web, aplikasi & sistem custom untuk perniagaan kecil & sederhana di Malaysia.',
-    'nav.services':'Servis','nav.process':'Cara Kerja','nav.why':'Kenapa Qore','nav.cta':'Jom bincang',
+    'nav.services':'Servis','nav.work':'Projek','nav.process':'Cara Kerja','nav.why':'Kenapa Qore','nav.cta':'Jom bincang',
     'hero.eyebrow':'Sistem & web untuk PKS tempatan',
     'hero.title':'Teras digital <em>perniagaan</em> anda.',
     'hero.lead':'Qore Solutions bina laman web, aplikasi dan sistem custom untuk perniagaan kecil & sederhana di Malaysia — supaya anda tinggalkan kerja manual, spreadsheet dan buku rekod.',
@@ -486,6 +580,11 @@ const T={
     'services.s2.tag':'02','services.s2.title':'Aplikasi web & mudah alih','services.s2.desc':'App untuk pelanggan anda, atau app dalaman untuk pasukan uruskan kerja dari mana-mana.',
     'services.s3.tag':'03 — Roti & mentega','services.s3.title':'Sistem custom','services.s3.desc':'Inventori, tempahan, POS, CRM — dibina ikut aliran kerja sebenar perniagaan anda, bukan template.',
     'services.s4.badge':'Langganan','services.s4.tag':'04 — Bayar bulanan','services.s4.title':'Produk SaaS','services.s4.desc':'Sistem siap-pakai yang anda langgan bulanan — tanpa kos pembangunan besar di depan.',
+    'work.eyebrow':'Projek','work.title':'Projek yang kami bina','work.desc':'Sistem sebenar untuk masalah sebenar — dari idea sampai production.',
+    'work.belia.badge':'Dalam ujian','work.belia.type':'Platform keahlian & marketplace servis',
+    'work.belia.desc':'Platform web untuk organisasi belia — keahlian dengan kad digital, marketplace servis dalaman, pengurusan pesanan & bayaran, serta kehadiran acara berasaskan QR.',
+    'work.belia.f1':'Keahlian digital','work.belia.f2':'Marketplace servis','work.belia.f3':'Kehadiran QR','work.belia.f4':'Panel admin',
+    'work.belia.link':'Lawati beliahub.my','work.belia.preview':'Organisasi belia · Keahlian · Servis · Acara',
     'process.eyebrow':'Cara kerja','process.title':'Dari masalah ke sistem, dalam empat langkah',
     'process.s1.title':'Bincang','process.s1.desc':'Kami fahami masalah dan aliran kerja harian anda dulu.',
     'process.s2.title':'Reka bentuk','process.s2.desc':'Susun penyelesaian dan tunjuk prototaip sebelum bina.',
@@ -505,7 +604,7 @@ const T={
   en:{
     'meta.title':'Qore Solutions — Your business digital core',
     'meta.description':'Qore Solutions builds websites, apps & custom systems for small & medium businesses in Malaysia.',
-    'nav.services':'Services','nav.process':'How We Work','nav.why':'Why Qore','nav.cta':"Let's talk",
+    'nav.services':'Services','nav.work':'Work','nav.process':'How We Work','nav.why':'Why Qore','nav.cta':"Let's talk",
     'hero.eyebrow':'Systems & web for local SMEs',
     'hero.title':'Your business <em>digital core</em>.',
     'hero.lead':'Qore Solutions builds websites, apps and custom systems for small & medium businesses in Malaysia — so you can leave behind manual work, spreadsheets and ledger books.',
@@ -521,6 +620,11 @@ const T={
     'services.s2.tag':'02','services.s2.title':'Web & mobile apps','services.s2.desc':'Apps for your customers, or internal apps for your team to manage work from anywhere.',
     'services.s3.tag':'03 — Bread & butter','services.s3.title':'Custom systems','services.s3.desc':'Inventory, booking, POS, CRM — built around your real workflows, not templates.',
     'services.s4.badge':'Subscription','services.s4.tag':'04 — Pay monthly','services.s4.title':'SaaS products','services.s4.desc':'Ready-made systems you subscribe to monthly — no large upfront development cost.',
+    'work.eyebrow':'Work','work.title':"Projects we've built",'work.desc':'Real systems for real problems — from idea to production.',
+    'work.belia.badge':'In testing','work.belia.type':'Membership & service marketplace platform',
+    'work.belia.desc':'A web platform for youth organizations — membership with digital cards, internal service marketplace, order & payment management, and QR-based event attendance.',
+    'work.belia.f1':'Digital membership','work.belia.f2':'Service marketplace','work.belia.f3':'QR attendance','work.belia.f4':'Admin panel',
+    'work.belia.link':'Visit beliahub.my','work.belia.preview':'Youth org · Membership · Services · Events',
     'process.eyebrow':'How we work','process.title':'From problem to system in four steps',
     'process.s1.title':'Discuss','process.s1.desc':'We understand your problems and daily workflows first.',
     'process.s2.title':'Design','process.s2.desc':'Shape the solution and show a prototype before building.',

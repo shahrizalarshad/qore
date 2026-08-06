@@ -78,6 +78,14 @@ nav{
 .btn-ghost{background:transparent;color:var(--paper);border:1px solid var(--line-2)}
 .btn-ghost:hover{border-color:var(--core);color:var(--core)}
 .nav-cta{display:inline-block}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.lang-btn{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;
+  background:transparent;border:1px solid var(--line-2);color:var(--muted);
+  padding:6px 12px;border-radius:7px;cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.lang-btn:hover{border-color:var(--core);color:var(--core)}
 .menu-btn{display:none;background:none;border:none;color:var(--paper);cursor:pointer}
 
 /* ---------- HERO ---------- */
@@ -213,7 +221,7 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 <!-- NAV -->
 <nav>
   <div class="wrap nav-in">
-    <a href="#top" class="logo" aria-label="Qore Solutions — ke atas">
+    <a href="#top" class="logo" aria-label="Qore Solutions — ke atas" data-i18n-aria="aria.logo">
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
         <circle cx="15" cy="15" r="10" stroke="#F2A93C" stroke-width="2.4"/>
         <circle cx="15" cy="15" r="3.4" fill="#F2A93C"/>
@@ -222,14 +230,17 @@ footer{border-top:1px solid var(--line);padding:44px 0}
       Qore
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#servis">Servis</a>
-      <a href="#cara">Cara Kerja</a>
-      <a href="#kenapa">Kenapa Qore</a>
-      <a href="#hubungi" class="btn btn-core nav-cta">Jom bincang</a>
+      <a href="#servis" data-i18n="nav.services">Servis</a>
+      <a href="#cara" data-i18n="nav.process">Cara Kerja</a>
+      <a href="#kenapa" data-i18n="nav.why">Kenapa Qore</a>
+      <a href="#hubungi" class="btn btn-core nav-cta" data-i18n="nav.cta">Jom bincang</a>
     </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Tukar ke English">EN</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="aria.openMenu">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
-    </button>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -238,21 +249,21 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Sistem &amp; web untuk PKS tempatan</span>
-      <h1>Teras digital <em>perniagaan</em> anda.</h1>
-      <p class="lead">Qore Solutions bina laman web, aplikasi dan sistem custom untuk perniagaan kecil &amp; sederhana di Malaysia — supaya anda tinggalkan kerja manual, spreadsheet dan buku rekod.</p>
+      <span class="eyebrow" data-i18n="hero.eyebrow">Sistem &amp; web untuk PKS tempatan</span>
+      <h1 data-i18n-html="hero.title">Teras digital <em>perniagaan</em> anda.</h1>
+      <p class="lead" data-i18n="hero.lead">Qore Solutions bina laman web, aplikasi dan sistem custom untuk perniagaan kecil &amp; sederhana di Malaysia — supaya anda tinggalkan kerja manual, spreadsheet dan buku rekod.</p>
       <div class="hero-actions">
-        <a href="#hubungi" class="btn btn-core">Jom bincang projek</a>
-        <a href="#servis" class="btn btn-ghost">Lihat servis</a>
+        <a href="#hubungi" class="btn btn-core" data-i18n="hero.ctaPrimary">Jom bincang projek</a>
+        <a href="#servis" class="btn btn-ghost" data-i18n="hero.ctaSecondary">Lihat servis</a>
       </div>
       <div class="hero-meta">
-        <div><b>Web + App</b>Bina lengkap hujung ke hujung</div>
-        <div><b>Custom</b>Ikut cara kerja anda</div>
-        <div><b>BM</b>Komunikasi &amp; sokongan tempatan</div>
+        <div data-i18n-html="hero.meta1"><b>Web + App</b>Bina lengkap hujung ke hujung</div>
+        <div data-i18n-html="hero.meta2"><b>Custom</b>Ikut cara kerja anda</div>
+        <div data-i18n-html="hero.meta3"><b>BM</b>Komunikasi &amp; sokongan tempatan</div>
       </div>
     </div>
     <div class="core-stage">
-      <svg class="core-svg" viewBox="0 0 460 460" aria-label="Sistem perniagaan berpaksi pada satu teras">
+      <svg class="core-svg" viewBox="0 0 460 460" aria-label="Sistem perniagaan berpaksi pada satu teras" data-i18n-aria="aria.coreVisual">
         <defs>
           <radialGradient id="glow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#F2A93C" stop-opacity="0.5"/>
@@ -297,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:44px 0}
           <g transform="translate(98,185)">
             <rect class="node-chip" x="-42" y="-15" width="84" height="30" rx="8"/>
             <circle class="node-dot" cx="-30" cy="0" r="3.5"/>
-            <text class="node-label" x="-20" y="4">Inventori</text>
+            <text class="node-label" x="-20" y="4" data-i18n="svg.inventory">Inventori</text>
           </g>
         </g>
         <!-- orbit 3 -->
@@ -305,7 +316,7 @@ footer{border-top:1px solid var(--line);padding:44px 0}
           <g transform="translate(140,345)">
             <rect class="node-chip" x="-40" y="-15" width="80" height="30" rx="8"/>
             <circle class="node-dot" cx="-28" cy="0" r="3.5"/>
-            <text class="node-label" x="-18" y="4">Tempahan</text>
+            <text class="node-label" x="-18" y="4" data-i18n="svg.booking">Tempahan</text>
           </g>
           <g transform="translate(230,375)">
             <rect class="node-chip" x="-30" y="-15" width="60" height="30" rx="8"/>
@@ -327,11 +338,11 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 <!-- REPLACE STRIP -->
 <div class="strip">
   <div class="wrap strip-in">
-    <span class="old">Buku 555</span>
-    <span class="old">Spreadsheet berselerak</span>
-    <span class="old">Rekod WhatsApp</span>
+    <span class="old" data-i18n="strip.old1">Buku 555</span>
+    <span class="old" data-i18n="strip.old2">Spreadsheet berselerak</span>
+    <span class="old" data-i18n="strip.old3">Rekod WhatsApp</span>
     <span class="arrow">→</span>
-    <span class="new">satu sistem yang kemas</span>
+    <span class="new" data-i18n="strip.new">satu sistem yang kemas</span>
   </div>
 </div>
 
@@ -339,35 +350,35 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 <section class="block" id="servis">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">Servis</span>
-      <h2>Empat cara Qore jadi teras perniagaan anda</h2>
-      <p>Dari laman web pertama sampai sistem yang jalankan operasi harian — dibina satu demi satu ikut peringkat perniagaan anda.</p>
+      <span class="eyebrow" data-i18n="services.eyebrow">Servis</span>
+      <h2 data-i18n="services.title">Empat cara Qore jadi teras perniagaan anda</h2>
+      <p data-i18n="services.desc">Dari laman web pertama sampai sistem yang jalankan operasi harian — dibina satu demi satu ikut peringkat perniagaan anda.</p>
     </div>
     <div class="svc-grid">
       <div class="card rv">
         <div class="icn"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="15" y2="21"/></svg></div>
-        <span class="ix">01 — Paling mudah bermula</span>
-        <h3>Laman web &amp; e-dagang</h3>
-        <p>Laman syarikat, kedai online atau landing page yang laju, mesra telefon dan naik carian Google.</p>
+        <span class="ix" data-i18n="services.s1.tag">01 — Paling mudah bermula</span>
+        <h3 data-i18n="services.s1.title">Laman web &amp; e-dagang</h3>
+        <p data-i18n="services.s1.desc">Laman syarikat, kedai online atau landing page yang laju, mesra telefon dan naik carian Google.</p>
       </div>
       <div class="card rv">
         <div class="icn"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div>
-        <span class="ix">02</span>
-        <h3>Aplikasi web &amp; mudah alih</h3>
-        <p>App untuk pelanggan anda, atau app dalaman untuk pasukan uruskan kerja dari mana-mana.</p>
+        <span class="ix" data-i18n="services.s2.tag">02</span>
+        <h3 data-i18n="services.s2.title">Aplikasi web &amp; mudah alih</h3>
+        <p data-i18n="services.s2.desc">App untuk pelanggan anda, atau app dalaman untuk pasukan uruskan kerja dari mana-mana.</p>
       </div>
       <div class="card rv">
         <div class="icn"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div>
-        <span class="ix">03 — Roti &amp; mentega</span>
-        <h3>Sistem custom</h3>
-        <p>Inventori, tempahan, POS, CRM — dibina ikut aliran kerja sebenar perniagaan anda, bukan template.</p>
+        <span class="ix" data-i18n="services.s3.tag">03 — Roti &amp; mentega</span>
+        <h3 data-i18n="services.s3.title">Sistem custom</h3>
+        <p data-i18n="services.s3.desc">Inventori, tempahan, POS, CRM — dibina ikut aliran kerja sebenar perniagaan anda, bukan template.</p>
       </div>
       <div class="card rv">
-        <span class="tag-saas">Langganan</span>
+        <span class="tag-saas" data-i18n="services.s4.badge">Langganan</span>
         <div class="icn"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8c0-2 3-3 7-3s7 1 7 3-3 3-7 3-7 1-7 3 3 3 7 3 7-1 7-3"/></svg></div>
-        <span class="ix">04 — Bayar bulanan</span>
-        <h3>Produk SaaS</h3>
-        <p>Sistem siap-pakai yang anda langgan bulanan — tanpa kos pembangunan besar di depan.</p>
+        <span class="ix" data-i18n="services.s4.tag">04 — Bayar bulanan</span>
+        <h3 data-i18n="services.s4.title">Produk SaaS</h3>
+        <p data-i18n="services.s4.desc">Sistem siap-pakai yang anda langgan bulanan — tanpa kos pembangunan besar di depan.</p>
       </div>
     </div>
   </div>
@@ -377,14 +388,14 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 <section class="block process" id="cara">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">Cara kerja</span>
-      <h2>Dari masalah ke sistem, dalam empat langkah</h2>
+      <span class="eyebrow" data-i18n="process.eyebrow">Cara kerja</span>
+      <h2 data-i18n="process.title">Dari masalah ke sistem, dalam empat langkah</h2>
     </div>
     <div class="steps">
-      <div class="step rv"><div class="num">01</div><h4>Bincang</h4><p>Kami fahami masalah dan aliran kerja harian anda dulu.</p></div>
-      <div class="step rv"><div class="num">02</div><h4>Reka bentuk</h4><p>Susun penyelesaian dan tunjuk prototaip sebelum bina.</p></div>
-      <div class="step rv"><div class="num">03</div><h4>Bina &amp; uji</h4><p>Bangunkan sistem dan uji bersama anda sepanjang jalan.</p></div>
-      <div class="step rv"><div class="num">04</div><h4>Lancar &amp; sokong</h4><p>Latih pasukan anda, lancarkan, dan selenggara berterusan.</p></div>
+      <div class="step rv"><div class="num">01</div><h4 data-i18n="process.s1.title">Bincang</h4><p data-i18n="process.s1.desc">Kami fahami masalah dan aliran kerja harian anda dulu.</p></div>
+      <div class="step rv"><div class="num">02</div><h4 data-i18n="process.s2.title">Reka bentuk</h4><p data-i18n="process.s2.desc">Susun penyelesaian dan tunjuk prototaip sebelum bina.</p></div>
+      <div class="step rv"><div class="num">03</div><h4 data-i18n="process.s3.title">Bina &amp; uji</h4><p data-i18n="process.s3.desc">Bangunkan sistem dan uji bersama anda sepanjang jalan.</p></div>
+      <div class="step rv"><div class="num">04</div><h4 data-i18n="process.s4.title">Lancar &amp; sokong</h4><p data-i18n="process.s4.desc">Latih pasukan anda, lancarkan, dan selenggara berterusan.</p></div>
     </div>
   </div>
 </section>
@@ -393,15 +404,15 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 <section class="block" id="kenapa">
   <div class="wrap why-grid">
     <div class="rv">
-      <span class="eyebrow">Kenapa Qore</span>
+      <span class="eyebrow" data-i18n="why.eyebrow">Kenapa Qore</span>
       <div class="sec-head" style="margin-bottom:34px">
-        <h2>Dibina untuk perniagaan tempatan</h2>
+        <h2 data-i18n="why.title">Dibina untuk perniagaan tempatan</h2>
       </div>
       <ul class="why-list">
-        <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><b>Faham konteks anda</b><span>Kami cakap Bahasa Malaysia dan faham cara PKS tempatan beroperasi.</span></div></li>
-        <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><b>Harga telus</b><span>Sebut harga jelas dari awal — tiada kos tersembunyi di belakang.</span></div></li>
-        <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><b>Sokongan berterusan</b><span>Sistem tak ditinggalkan lepas siap — kami selenggara &amp; naik taraf.</span></div></li>
-        <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><b>Bina untuk berkembang</b><span>Mula kecil, tambah modul bila perniagaan anda membesar.</span></div></li>
+        <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><b data-i18n="why.w1.title">Faham konteks anda</b><span data-i18n="why.w1.desc">Kami cakap Bahasa Malaysia dan faham cara PKS tempatan beroperasi.</span></div></li>
+        <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><b data-i18n="why.w2.title">Harga telus</b><span data-i18n="why.w2.desc">Sebut harga jelas dari awal — tiada kos tersembunyi di belakang.</span></div></li>
+        <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><b data-i18n="why.w3.title">Sokongan berterusan</b><span data-i18n="why.w3.desc">Sistem tak ditinggalkan lepas siap — kami selenggara &amp; naik taraf.</span></div></li>
+        <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><b data-i18n="why.w4.title">Bina untuk berkembang</b><span data-i18n="why.w4.desc">Mula kecil, tambah modul bila perniagaan anda membesar.</span></div></li>
       </ul>
     </div>
     <div class="why-visual rv">
@@ -421,13 +432,13 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 <!-- CTA -->
 <section class="cta-band" id="hubungi">
   <div class="wrap">
-    <h2>Ada masalah nak diselesaikan?</h2>
-    <p>Ceritakan pada kami — kerja manual, sistem lama, atau idea baru. Konsultasi pertama percuma, tiada ikatan.</p>
+    <h2 data-i18n="cta.title">Ada masalah nak diselesaikan?</h2>
+    <p data-i18n="cta.desc">Ceritakan pada kami — kerja manual, sistem lama, atau idea baru. Konsultasi pertama percuma, tiada ikatan.</p>
     <div class="hero-actions">
-      <a href="mailto:hello@qore.my" class="btn btn-core">Emel hello@qore.my</a>
-      <a href="#servis" class="btn btn-ghost">Lihat servis dulu</a>
+      <a href="mailto:hello@qore.my" class="btn btn-core" data-i18n="cta.email">Emel hello@qore.my</a>
+      <a href="#servis" class="btn btn-ghost" data-i18n="cta.secondary">Lihat servis dulu</a>
     </div>
-    <div class="free-note">// Balasan dalam 1 hari bekerja</div>
+    <div class="free-note" data-i18n="cta.note">// Balasan dalam 1 hari bekerja</div>
   </div>
 </section>
 </main>
@@ -436,7 +447,7 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 <footer>
   <div class="wrap foot-in">
     <div>
-      <a href="#top" class="logo" aria-label="Qore Solutions — ke atas">
+      <a href="#top" class="logo" aria-label="Qore Solutions — ke atas" data-i18n-aria="aria.logo">
         <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
           <circle cx="15" cy="15" r="10" stroke="#F2A93C" stroke-width="2.4"/>
           <circle cx="15" cy="15" r="3.4" fill="#F2A93C"/>
@@ -444,7 +455,7 @@ footer{border-top:1px solid var(--line);padding:44px 0}
         </svg>
         Qore
       </a>
-      <p style="color:var(--muted);font-size:.85rem;margin-top:10px;max-width:30ch">Teras digital untuk perniagaan kecil &amp; sederhana Malaysia.</p>
+      <p style="color:var(--muted);font-size:.85rem;margin-top:10px;max-width:30ch" data-i18n="footer.tagline">Teras digital untuk perniagaan kecil &amp; sederhana Malaysia.</p>
     </div>
     <div class="foot-meta">
       <a href="https://qore.my">qore.my</a><br>
@@ -455,19 +466,127 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 </footer>
 
 <script>
-// mobile menu
+const T={
+  ms:{
+    'meta.title':'Qore Solutions — Teras digital perniagaan anda',
+    'meta.description':'Qore Solutions bina laman web, aplikasi & sistem custom untuk perniagaan kecil & sederhana di Malaysia.',
+    'nav.services':'Servis','nav.process':'Cara Kerja','nav.why':'Kenapa Qore','nav.cta':'Jom bincang',
+    'hero.eyebrow':'Sistem & web untuk PKS tempatan',
+    'hero.title':'Teras digital <em>perniagaan</em> anda.',
+    'hero.lead':'Qore Solutions bina laman web, aplikasi dan sistem custom untuk perniagaan kecil & sederhana di Malaysia — supaya anda tinggalkan kerja manual, spreadsheet dan buku rekod.',
+    'hero.ctaPrimary':'Jom bincang projek','hero.ctaSecondary':'Lihat servis',
+    'hero.meta1':'<b>Web + App</b>Bina lengkap hujung ke hujung',
+    'hero.meta2':'<b>Custom</b>Ikut cara kerja anda',
+    'hero.meta3':'<b>BM</b>Komunikasi & sokongan tempatan',
+    'svg.inventory':'Inventori','svg.booking':'Tempahan',
+    'strip.old1':'Buku 555','strip.old2':'Spreadsheet berselerak','strip.old3':'Rekod WhatsApp','strip.new':'satu sistem yang kemas',
+    'services.eyebrow':'Servis','services.title':'Empat cara Qore jadi teras perniagaan anda',
+    'services.desc':'Dari laman web pertama sampai sistem yang jalankan operasi harian — dibina satu demi satu ikut peringkat perniagaan anda.',
+    'services.s1.tag':'01 — Paling mudah bermula','services.s1.title':'Laman web & e-dagang','services.s1.desc':'Laman syarikat, kedai online atau landing page yang laju, mesra telefon dan naik carian Google.',
+    'services.s2.tag':'02','services.s2.title':'Aplikasi web & mudah alih','services.s2.desc':'App untuk pelanggan anda, atau app dalaman untuk pasukan uruskan kerja dari mana-mana.',
+    'services.s3.tag':'03 — Roti & mentega','services.s3.title':'Sistem custom','services.s3.desc':'Inventori, tempahan, POS, CRM — dibina ikut aliran kerja sebenar perniagaan anda, bukan template.',
+    'services.s4.badge':'Langganan','services.s4.tag':'04 — Bayar bulanan','services.s4.title':'Produk SaaS','services.s4.desc':'Sistem siap-pakai yang anda langgan bulanan — tanpa kos pembangunan besar di depan.',
+    'process.eyebrow':'Cara kerja','process.title':'Dari masalah ke sistem, dalam empat langkah',
+    'process.s1.title':'Bincang','process.s1.desc':'Kami fahami masalah dan aliran kerja harian anda dulu.',
+    'process.s2.title':'Reka bentuk','process.s2.desc':'Susun penyelesaian dan tunjuk prototaip sebelum bina.',
+    'process.s3.title':'Bina & uji','process.s3.desc':'Bangunkan sistem dan uji bersama anda sepanjang jalan.',
+    'process.s4.title':'Lancar & sokong','process.s4.desc':'Latih pasukan anda, lancarkan, dan selenggara berterusan.',
+    'why.eyebrow':'Kenapa Qore','why.title':'Dibina untuk perniagaan tempatan',
+    'why.w1.title':'Faham konteks anda','why.w1.desc':'Kami cakap Bahasa Malaysia dan faham cara PKS tempatan beroperasi.',
+    'why.w2.title':'Harga telus','why.w2.desc':'Sebut harga jelas dari awal — tiada kos tersembunyi di belakang.',
+    'why.w3.title':'Sokongan berterusan','why.w3.desc':'Sistem tak ditinggalkan lepas siap — kami selenggara & naik taraf.',
+    'why.w4.title':'Bina untuk berkembang','why.w4.desc':'Mula kecil, tambah modul bila perniagaan anda membesar.',
+    'cta.title':'Ada masalah nak diselesaikan?','cta.desc':'Ceritakan pada kami — kerja manual, sistem lama, atau idea baru. Konsultasi pertama percuma, tiada ikatan.',
+    'cta.email':'Emel hello@qore.my','cta.secondary':'Lihat servis dulu','cta.note':'// Balasan dalam 1 hari bekerja',
+    'footer.tagline':'Teras digital untuk perniagaan kecil & sederhana Malaysia.',
+    'aria.logo':'Qore Solutions — ke atas','aria.openMenu':'Buka menu','aria.closeMenu':'Tutup menu',
+    'aria.coreVisual':'Sistem perniagaan berpaksi pada satu teras','aria.switchLang':'Tukar ke English'
+  },
+  en:{
+    'meta.title':'Qore Solutions — Your business digital core',
+    'meta.description':'Qore Solutions builds websites, apps & custom systems for small & medium businesses in Malaysia.',
+    'nav.services':'Services','nav.process':'How We Work','nav.why':'Why Qore','nav.cta':"Let's talk",
+    'hero.eyebrow':'Systems & web for local SMEs',
+    'hero.title':'Your business <em>digital core</em>.',
+    'hero.lead':'Qore Solutions builds websites, apps and custom systems for small & medium businesses in Malaysia — so you can leave behind manual work, spreadsheets and ledger books.',
+    'hero.ctaPrimary':'Discuss your project','hero.ctaSecondary':'View services',
+    'hero.meta1':'<b>Web + App</b>End-to-end build',
+    'hero.meta2':'<b>Custom</b>Built around your workflow',
+    'hero.meta3':'<b>Local</b>Communication & support in your language',
+    'svg.inventory':'Inventory','svg.booking':'Booking',
+    'strip.old1':'Ledger book 555','strip.old2':'Scattered spreadsheets','strip.old3':'WhatsApp records','strip.new':'one tidy system',
+    'services.eyebrow':'Services','services.title':'Four ways Qore becomes your business core',
+    'services.desc':'From your first website to systems that run daily operations — built step by step to match your business stage.',
+    'services.s1.tag':'01 — Easiest place to start','services.s1.title':'Websites & e-commerce','services.s1.desc':'Company sites, online stores or landing pages that are fast, mobile-friendly and rank on Google.',
+    'services.s2.tag':'02','services.s2.title':'Web & mobile apps','services.s2.desc':'Apps for your customers, or internal apps for your team to manage work from anywhere.',
+    'services.s3.tag':'03 — Bread & butter','services.s3.title':'Custom systems','services.s3.desc':'Inventory, booking, POS, CRM — built around your real workflows, not templates.',
+    'services.s4.badge':'Subscription','services.s4.tag':'04 — Pay monthly','services.s4.title':'SaaS products','services.s4.desc':'Ready-made systems you subscribe to monthly — no large upfront development cost.',
+    'process.eyebrow':'How we work','process.title':'From problem to system in four steps',
+    'process.s1.title':'Discuss','process.s1.desc':'We understand your problems and daily workflows first.',
+    'process.s2.title':'Design','process.s2.desc':'Shape the solution and show a prototype before building.',
+    'process.s3.title':'Build & test','process.s3.desc':'Develop the system and test with you along the way.',
+    'process.s4.title':'Launch & support','process.s4.desc':'Train your team, go live, and maintain ongoing support.',
+    'why.eyebrow':'Why Qore','why.title':'Built for local businesses',
+    'why.w1.title':'We understand your context','why.w1.desc':'We speak Bahasa Malaysia and understand how local SMEs operate.',
+    'why.w2.title':'Transparent pricing','why.w2.desc':'Clear quotes from the start — no hidden costs down the line.',
+    'why.w3.title':'Ongoing support','why.w3.desc':'Systems aren\'t abandoned after launch — we maintain & improve them.',
+    'why.w4.title':'Built to grow','why.w4.desc':'Start small, add modules as your business scales.',
+    'cta.title':'Got a problem to solve?','cta.desc':'Tell us about it — manual work, legacy systems, or a new idea. First consultation is free, no strings attached.',
+    'cta.email':'Email hello@qore.my','cta.secondary':'View services first','cta.note':'// Reply within 1 business day',
+    'footer.tagline':'Digital core for Malaysia\'s small & medium businesses.',
+    'aria.logo':'Qore Solutions — back to top','aria.openMenu':'Open menu','aria.closeMenu':'Close menu',
+    'aria.coreVisual':'Business system anchored on one core','aria.switchLang':'Switch to Bahasa Malaysia'
+  }
+};
+
+let lang=localStorage.getItem('qore-lang')||'ms';
+const langBtn=document.getElementById('langBtn');
 const mb=document.getElementById('menuBtn'),nl=document.getElementById('navLinks');
+
+function applyLang(l){
+  lang=l;
+  localStorage.setItem('qore-lang',l);
+  document.documentElement.lang=l==='ms'?'ms':'en';
+  const t=T[l];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v=t[el.dataset.i18n];
+    if(v!=null)el.textContent=v;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const v=t[el.dataset.i18nHtml];
+    if(v!=null)el.innerHTML=v;
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
+    const v=t[el.dataset.i18nAria];
+    if(v!=null)el.setAttribute('aria-label',v);
+  });
+  document.title=t['meta.title'];
+  const desc=document.querySelector('meta[name="description"]');
+  if(desc)desc.content=t['meta.description'];
+  ['og:title','og:description','twitter:title','twitter:description'].forEach((prop,i)=>{
+    const sel=i<2?`meta[property="${prop}"]`:`meta[name="${prop}"]`;
+    const el=document.querySelector(sel);
+    if(el)el.content=t[i%2?'meta.description':'meta.title'];
+  });
+  langBtn.textContent=l==='ms'?'EN':'BM';
+  langBtn.setAttribute('aria-label',t['aria.switchLang']);
+  if(!nl.classList.contains('open'))mb.setAttribute('aria-label',t['aria.openMenu']);
+}
+
+langBtn.addEventListener('click',()=>applyLang(lang==='ms'?'en':'ms'));
+applyLang(lang);
+
 mb.addEventListener('click',()=>{
   const open=nl.classList.toggle('open');
   mb.setAttribute('aria-expanded',open);
-  mb.setAttribute('aria-label',open?'Tutup menu':'Buka menu');
+  mb.setAttribute('aria-label',T[lang][open?'aria.closeMenu':'aria.openMenu']);
 });
 nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   nl.classList.remove('open');
   mb.setAttribute('aria-expanded','false');
-  mb.setAttribute('aria-label','Buka menu');
+  mb.setAttribute('aria-label',T[lang]['aria.openMenu']);
 }));
-// scroll reveal
+
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
 </script>

@@ -187,13 +187,9 @@ section.block{padding:96px 0}
 .browser-dot:nth-child(2){background:rgba(140,160,162,.35)}
 .browser-dot:nth-child(3){background:rgba(70,214,195,.35)}
 .browser-url{flex:1;margin-left:8px;font-family:var(--mono);font-size:.62rem;color:var(--muted);background:var(--ink);border-radius:6px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.browser-screen{padding:28px 24px 32px;text-align:center}
-.browser-screen .bh-logo{width:52px;height:52px;margin:0 auto 16px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#059669}
-.browser-screen .bh-logo svg{width:32px;height:32px}
-.browser-screen h4{font-family:var(--display);font-weight:600;font-size:1.15rem;margin-bottom:6px}
-.browser-screen p{font-size:.82rem;color:var(--muted);margin-bottom:18px}
-.browser-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.browser-pills span{font-family:var(--mono);font-size:.58rem;color:var(--aqua);border:1px solid rgba(70,214,195,.25);border-radius:14px;padding:3px 9px}
+.browser-viewport{position:relative;width:100%;min-height:230px;overflow:hidden;background:#0b0e0e}
+.browser-viewport iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:top left;pointer-events:none}
+.browser-viewport::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -30px 30px -30px rgba(0,0,0,.35)}
 
 /* ---------- PROCESS ---------- */
 .process{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -460,17 +456,8 @@ footer{border-top:1px solid var(--line);padding:44px 0}
             <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
             <span class="browser-url">beliahub.my</span>
           </div>
-          <div class="browser-screen">
-            <div class="bh-logo">
-              <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M8.25 9.25H25.6v8.9h2.55V9.25h3.6v21.5h-3.6v-8.9H25.6v8.9H8.25V9.25zm3.8 3.6h9.8v5.3h-9.8v-5.3zm0 9h10.3v5.3H12.05v-5.3z"/></svg>
-            </div>
-            <h4>Belia Hub</h4>
-            <p data-i18n="work.belia.preview">Organisasi belia · Keahlian · Servis · Acara</p>
-            <div class="browser-pills">
-              <span data-i18n="work.belia.f1">Keahlian digital</span>
-              <span data-i18n="work.belia.f2">Marketplace servis</span>
-              <span data-i18n="work.belia.f3">Kehadiran QR</span>
-            </div>
+          <div class="browser-viewport">
+            <iframe src="https://www.beliahub.my/" title="Pratonton langsung beliahub.my" loading="lazy" tabindex="-1" referrerpolicy="no-referrer"></iframe>
           </div>
         </div>
       </div>
@@ -584,7 +571,7 @@ const T={
     'work.belia.badge':'Dalam ujian','work.belia.type':'Platform keahlian & marketplace servis',
     'work.belia.desc':'Platform web untuk organisasi belia — keahlian dengan kad digital, marketplace servis dalaman, pengurusan pesanan & bayaran, serta kehadiran acara berasaskan QR.',
     'work.belia.f1':'Keahlian digital','work.belia.f2':'Marketplace servis','work.belia.f3':'Kehadiran QR','work.belia.f4':'Panel admin',
-    'work.belia.link':'Lawati beliahub.my','work.belia.preview':'Organisasi belia · Keahlian · Servis · Acara',
+    'work.belia.link':'Lawati beliahub.my',
     'process.eyebrow':'Cara kerja','process.title':'Dari masalah ke sistem, dalam empat langkah',
     'process.s1.title':'Bincang','process.s1.desc':'Kami fahami masalah dan aliran kerja harian anda dulu.',
     'process.s2.title':'Reka bentuk','process.s2.desc':'Susun penyelesaian dan tunjuk prototaip sebelum bina.',
@@ -624,7 +611,7 @@ const T={
     'work.belia.badge':'In testing','work.belia.type':'Membership & service marketplace platform',
     'work.belia.desc':'A web platform for youth organizations — membership with digital cards, internal service marketplace, order & payment management, and QR-based event attendance.',
     'work.belia.f1':'Digital membership','work.belia.f2':'Service marketplace','work.belia.f3':'QR attendance','work.belia.f4':'Admin panel',
-    'work.belia.link':'Visit beliahub.my','work.belia.preview':'Youth org · Membership · Services · Events',
+    'work.belia.link':'Visit beliahub.my',
     'process.eyebrow':'How we work','process.title':'From problem to system in four steps',
     'process.s1.title':'Discuss','process.s1.desc':'We understand your problems and daily workflows first.',
     'process.s2.title':'Design','process.s2.desc':'Shape the solution and show a prototype before building.',
@@ -693,6 +680,19 @@ nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
 
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+
+function scaleSitePreviews(){
+  document.querySelectorAll('.browser-viewport').forEach(vp=>{
+    const frame=vp.querySelector('iframe');
+    if(!frame)return;
+    const scale=vp.clientWidth/frame.offsetWidth;
+    frame.style.transform=`scale(${scale})`;
+    vp.style.height=Math.round(frame.offsetHeight*scale)+'px';
+  });
+}
+window.addEventListener('resize',scaleSitePreviews);
+window.addEventListener('load',scaleSitePreviews);
+scaleSitePreviews();
 </script>
 </body>
 </html>

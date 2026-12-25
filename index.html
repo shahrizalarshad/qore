@@ -120,19 +120,6 @@ nav{position:sticky;top:0;z-index:50;background:var(--black);border-bottom:1px s
 .svc small{display:block;margin-top:7px;font-size:1rem;font-weight:500}
 .svc p{max-width:34em}
 
-/* Projek */
-.work{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:clamp(36px,5vw,64px)}
-.work h3{font-size:clamp(2rem,3.4vw,3rem);font-weight:800}
-.work .type{color:var(--aqua);font-weight:500;margin:8px 0 18px}
-.work .desc{color:var(--soft)}
-.work ul{margin:22px 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
-.work li{padding:10px 0;border-top:1px solid var(--line)}
-.state{display:inline-block;margin-bottom:14px;padding:3px 11px;border-radius:7px;background:var(--panel);border:1px solid var(--line);font-size:.92rem}
-.browser{display:block;border-radius:16px;overflow:hidden;background:var(--aqua);padding:0 10px 10px}
-.browser>span{display:block;color:var(--black);font-weight:600;font-size:.95rem;padding:10px 8px}
-.view{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--panel);display:grid;place-items:center;font:800 clamp(1.8rem,5vw,3.6rem)/1 var(--display)}
-.view iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
-
 /* Cara kerja */
 .path{width:100%;height:clamp(84px,13vw,176px);margin:clamp(24px,4vw,48px) 0 20px;overflow:visible}
 .path path{vector-effect:non-scaling-stroke;stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -177,7 +164,7 @@ footer{padding-top:52px}
 
 @media(max-width:1000px){
   .hero-in{grid-template-columns:minmax(0,1fr)}
-  .work,.why,.contact,.head{grid-template-columns:minmax(0,1fr)}
+  .why,.contact,.head{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px){
@@ -220,7 +207,6 @@ footer{padding-top:52px}
     </a>
     <div class="links" id="links">
       <a href="#servis" data-t="nav.services">Servis</a>
-      <a href="#projek" data-t="nav.work">Projek</a>
       <a href="#cara" data-t="nav.process">Cara kerja</a>
       <a href="#kenapa" data-t="nav.why">Kenapa Qore</a>
       <a href="#hubungi" class="btn btn-aqua" data-t="nav.cta">Jom bincang</a>
@@ -300,29 +286,6 @@ Buka sistem sendiri.</h1>
   </div>
 </section>
 
-<section class="band" id="projek">
-  <div class="wrap">
-    <h2 data-t="work.title">Projek yang kami bina</h2>
-    <article class="work">
-      <div>
-        <span class="state" data-t="work.state">Dalam ujian</span>
-        <h3>Belia Hub</h3>
-        <p class="type" data-t="work.type">Platform keahlian &amp; marketplace servis</p>
-        <p class="desc" data-t="work.desc">Platform web untuk organisasi belia: keahlian dengan kad digital, marketplace servis dalaman, pengurusan pesanan &amp; bayaran, serta kehadiran acara berasaskan QR.</p>
-        <ul>
-          <li data-t="work.1">Keahlian digital</li><li data-t="work.2">Marketplace servis</li>
-          <li data-t="work.3">Kehadiran QR</li><li data-t="work.4">Panel admin</li>
-        </ul>
-        <a href="https://www.beliahub.my/" class="btn btn-line" target="_blank" rel="noopener noreferrer" data-t="work.link">Lawati beliahub.my</a>
-      </div>
-      <div class="browser" aria-hidden="true">
-        <span>beliahub.my</span>
-        <div class="view" id="view">Belia Hub<iframe src="https://www.beliahub.my/" title="beliahub.my" loading="lazy" tabindex="-1" referrerpolicy="no-referrer"></iframe></div>
-      </div>
-    </article>
-  </div>
-</section>
-
 <section class="band on-white" id="cara">
   <div class="wrap">
     <h2 data-t="proc.title">Dari masalah ke sistem, dalam empat langkah</h2>
@@ -395,7 +358,7 @@ Buka sistem sendiri.</h1>
 // BM ditulis terus dalam HTML di atas; di sini hanya terjemahan EN dan teks yang dijana JS.
 const EN={
   'skip':'Skip to content',
-  'nav.services':'Services','nav.work':'Work','nav.process':'How we work','nav.why':'Why Qore','nav.cta':"Let's talk",
+  'nav.services':'Services','nav.process':'How we work','nav.why':'Why Qore','nav.cta':"Let's talk",
   'hero.title':'Close the 555 book.\nOpen your own system.',
   'hero.lead':'Qore builds websites, apps and custom systems for small & medium businesses in Malaysia, so you can leave manual work, spreadsheets and record books behind.',
   'hero.cta':'Discuss your project','hero.cta2':'View services',
@@ -407,9 +370,6 @@ const EN={
   'svc.2':'Web & mobile apps','svc.2d':'Apps for your customers, or internal apps for your team to manage work from anywhere.',
   'svc.3':'Custom systems','svc.3n':'Our main work','svc.3d':'Inventory, booking, POS, CRM. Built around your real workflows, not templates.',
   'svc.4':'SaaS products','svc.4n':'Pay monthly','svc.4d':'Ready-made systems you subscribe to monthly, with no large upfront development cost.',
-  'work.title':"Projects we've built",'work.state':'In testing','work.type':'Membership & service marketplace platform',
-  'work.desc':'A web platform for youth organizations: membership with digital cards, an internal service marketplace, order & payment management, and QR-based event attendance.',
-  'work.1':'Digital membership','work.2':'Service marketplace','work.3':'QR attendance','work.4':'Admin panel','work.link':'Visit beliahub.my',
   'proc.title':'From problem to system in four steps',
   'proc.1':'1. Discuss','proc.1d':'We understand your problems and daily workflows first.',
   'proc.2':'2. Design','proc.2d':'Shape the solution and show a prototype before building.',
@@ -497,9 +457,6 @@ $('form').onsubmit=e=>{
   const need=document.querySelector('input[name=need]:checked').nextElementSibling.textContent;
   location.href='mailto:hello@qore.my?subject='+encodeURIComponent(UI[lang].subject+need)+'&body='+encodeURIComponent($('msg').value);
 };
-
-const fit=()=>$('view').querySelector('iframe').style.transform=`scale(${$('view').clientWidth/1280})`;
-new ResizeObserver(fit).observe($('view'));
 </script>
 </body>
 </html>
